@@ -11,4 +11,4 @@ What's inside:
 
 Plain HTML, CSS and JavaScript in one file. No build step.
 
-Contact: josepthomas88m@gmail.com · https://www.linkedin.com/in/josephthomas88/
+Contact: josephthomas88m@gmail.com · https://www.linkedin.com/in/josephthomas88/

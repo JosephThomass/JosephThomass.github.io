@@ -394,7 +394,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;f
       <div class="lbl" style="color:#8b8b95;margin-bottom:22px"><span class="dot"></span>replies within a day</div>
       <h2>Let's build something.</h2>
       <p class="lead">Hiring for a Java or integration role? I can join immediately. Need an API built or a legacy flow migrated? Tell me what you have in mind.</p>
-      <div class="cv"><span class="doc" aria-hidden="true"></span><div><b>Resume</b><span>One page, as a PDF</span></div><button class="btn" type="button" id="cvBtn">Download</button></div>
+      <div class="cv"><span class="doc" aria-hidden="true"></span><div><b>Resume</b><span>Java Developer, 2 pages, PDF</span></div><button class="btn" type="button" id="cvBtn">Download</button></div>
       <div class="note" id="cvNote" style="margin-top:8px" aria-live="polite"></div>
       <ul class="ways">
         <li><b>Email</b><span class="blank" id="mailTxt">Add your email address</span></li>
@@ -436,7 +436,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;f
 <script>
 {
 /* ======== Edit these two after you deploy ======== */
-const EMAIL='josepthomas88m@gmail.com';
+const EMAIL='josephthomas88m@gmail.com';
 const LINKEDIN='https://www.linkedin.com/in/josephthomas88/';
 const SITE='https://josephthomass.github.io';
 
@@ -775,32 +775,14 @@ $('saveBtn').addEventListener('click',()=>saveScore($('who').value,G.score).catc
 hud();size();kick();
 
 /* ---------- Resume PDF ---------- */
-function loadPdf(){return window.jspdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+const CV_FILE='Joseph-Thomas-Java-Developer-Resume.pdf';
 async function resume(){
-  const n=$('cvNote');n.textContent='Preparing your PDF…';
+  const n=$('cvNote');n.textContent='Preparing your download…';
+  let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
   try{
-    await loadPdf();
-    const {jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'a4'}),L=50,Wd=495;let y=60;
-    const t=(s,sz=10,st='normal',c=[10,10,10])=>{d.setFont('helvetica',st);d.setFontSize(sz);d.setTextColor(...c);const ls=d.splitTextToSize(s,Wd);d.text(ls,L,y);y+=ls.length*sz*1.35};
-    const h=s=>{y+=8;d.setDrawColor(10,10,10);d.setLineWidth(.8);d.line(L,y,L+Wd,y);y+=16;t(s.toUpperCase(),9.5,'bold',[63,98,18])};
-    t('Joseph Thomas',24,'bold');t('Java Developer | Spring Boot | Enterprise Integration',11,'normal',[82,82,91]);
-    t(['Kochi, India',EMAIL,'linkedin.com/in/josephthomas88','github.com/JosephThomass',SITE.replace(/^https?:\/\//,'')].filter(Boolean).join('  |  '),9.5,'normal',[82,82,91]);
-    h('Summary');t('Java developer with 3+ years of experience building Spring Boot microservices and REST APIs, and migrating legacy IBM IIB / ACE integration flows into maintainable services. Immediate joiner, open to full-time, contract and freelance roles.');
-    h('Experience');
-    t('Software Engineer, Backend & Integration - Zerone Consulting, Kochi',10.5,'bold');t('Jul 2023 - Present',9,'normal',[113,113,122]);
-    ['Migrated IBM IIB / ACE message flows to Java Spring Boot microservices and REST APIs for an enterprise healthcare client.','Deployed services on the client\'s on-premise servers and VMs.','Tested and documented APIs with Postman and Swagger / OpenAPI.'].forEach(b=>t('-  '+b));
-    y+=6;t('Backend HR Support - Sutherland Global Solutions, Kochi',10.5,'bold');t('Jul 2022 - Nov 2022',9,'normal',[113,113,122]);t('-  Supported Amazon\'s internal HR operations using Salesforce and Amazon internal ticketing tools.');
-    h('Projects');
-    t('GoRoamWith (goroamwith.com) - travel discovery and social platform',10.5,'bold');t('Built and run in production with Next.js on Vercel; interactive maps and hidden spots added by locals.');
-    y+=4;t('PI-REC: Piracy Reconnaissance - research paper, RTACT\'22',10.5,'bold');t('Python web scraping and indexing with a Django interface; presented at a national conference, June 2022.');
-    h('Skills');SK.forEach(s=>t(s[0]+': '+s[1].join(', ')));
-    h('Education');t('B.Tech in Computer Science - St. Joseph\'s College of Engineering and Technology, Palai (2018 - 2022)');
-    h('Certifications (18)');CT.forEach(c=>t('-  '+c[0]+' ('+c[1]+')',9.5));
-    const blob=d.output('blob'),fname='Joseph-Thomas-Resume.pdf';
-    let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
-    if(dl){await dl.save({filename:fname,data:blob});n.textContent='Resume downloaded.'}
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();n.textContent='Resume downloaded.'}
-  }catch(e){n.textContent='The download didn\'t start here. It works once the site is on your own domain.'}
+    if(dl){const r=await fetch(CV_FILE);if(!r.ok)throw 0;await dl.save({filename:CV_FILE,data:await r.blob()});n.textContent='Resume downloaded.';return}
+    const a=document.createElement('a');a.href=CV_FILE;a.download=CV_FILE;document.body.appendChild(a);a.click();a.remove();n.textContent='Resume downloaded.';
+  }catch(e){n.innerHTML='';const a=document.createElement('a');a.href=CV_FILE;a.textContent='Open the resume PDF';n.appendChild(a)}
 }
 $('cvBtn').addEventListener('click',resume);$('cvTop').addEventListener('click',()=>{resume();$('cvNote').scrollIntoView({block:'center'})});
 
