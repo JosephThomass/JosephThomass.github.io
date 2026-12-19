@@ -47,7 +47,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 .nav .links a:hover{color:var(--ink);background:var(--bg)}
 .nav .btn{min-height:36px;padding:0 16px;font-size:14px;flex:none}
 </style>
-<nav class="nav" aria-label="Main"><a class="me" href="#top" aria-label="Joseph Thomas, back to top"><img src="assets/logo-128.png" alt="" width="38" height="38"></a><div class="links"><a href="#play">Play</a><a href="#work">Work</a><a href="#posts" id="navPosts" hidden>Posts</a><a href="#services">Services</a><a href="#journey">Journey</a><a href="#skills">Skills</a></div><a class="btn l" href="#contact">Hire me</a></nav>
+<nav class="nav" aria-label="Main"><a class="me" href="#top" aria-label="Joseph Thomas, back to top"><picture><source srcset="assets/logo-128.png" media="(prefers-reduced-motion: reduce)"><img src="assets/logo-anim-192.webp" alt="" width="38" height="38"></picture></a><div class="links"><a href="#play">Play</a><a href="#work">Work</a><a href="#posts" id="navPosts" hidden>Posts</a><a href="#services">Services</a><a href="#journey">Journey</a><a href="#skills">Skills</a></div><a class="btn l" href="#contact">Hire me</a></nav>
 
 <style>
 .hero{padding:104px 0 0}
@@ -79,7 +79,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 .s8{grid-column:span 8}.s4{grid-column:span 4}.s7{grid-column:span 7}.s5{grid-column:span 5}.s6{grid-column:span 6}.s3{grid-column:span 3}.s12{grid-column:span 12}
 .stack{display:grid;gap:12px;grid-template-rows:auto 1fr 1fr}
 .intro p{font-size:17px;color:var(--soft);margin:14px 0 18px}
-.intro .who{display:flex;align-items:center;gap:14px}.intro .who img{width:84px;height:84px;border-radius:50%;flex:none;box-shadow:0 0 0 1px var(--rule)}.intro .who b{display:block;font-size:19px;letter-spacing:-.02em}
+.intro .who{display:flex;align-items:center;gap:14px}.intro .who picture{flex:none}.intro .who img{width:84px;height:84px;border-radius:50%;display:block;box-shadow:0 0 0 1px var(--rule)}.intro .who b{display:block;font-size:19px;letter-spacing:-.02em}
 .intro .row{display:flex;flex-wrap:wrap;gap:8px}
 .stat b{display:block;font-size:clamp(44px,5vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1}
 .stat span{color:var(--soft);font-size:14.5px}
@@ -192,7 +192,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 
   <div class="s4 stack">
     <div class="t intro">
-      <div class="who"><img src="assets/portrait.png" alt="Joseph Thomas, drawn as a lime halftone portrait" width="84" height="84"><div><b>Joseph Thomas</b><span class="lbl">java developer · kochi</span></div></div>
+      <div class="who"><picture><source srcset="assets/portrait.png" media="(prefers-reduced-motion: reduce)"><img src="assets/logo-anim-192.webp" alt="Animated AI-style halftone portrait of Joseph Thomas" width="84" height="84"></picture><div><b>Joseph Thomas</b><span class="lbl">java developer · kochi</span></div></div>
       <p>3+ years building Java and Spring Boot microservices and REST APIs: IBM ACE flows rebuilt as services, Kafka and MQ messaging, a DB2 to PostgreSQL migration, and a live product of my own. Open to full-time, contract and freelance work.</p>
       <div class="row"><a class="btn k" href="#contact">Start a project</a><button class="btn" type="button" id="cvTop">Resume PDF</button></div>
     </div>
@@ -314,7 +314,7 @@ dialog::backdrop{background:rgba(9,9,11,.55);backdrop-filter:blur(4px)}
   <div class="sec-h"><h2>Posts</h2><p>Events, bootcamps, things I've built and what I learned along the way.</p></div>
   <div class="lay">
     <div class="feed" id="feed"></div>
-    <aside class="side"><div class="t"><div class="who" style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><img src="assets/logo-128.png" alt="" width="52" height="52" style="border-radius:50%"><div><b>Joseph Thomas</b><div class="lbl">java developer · kochi</div></div></div><p>I post here about events I attend, things I ship and what I'm learning. Follow along on LinkedIn too.</p><a class="btn k" href="https://www.linkedin.com/in/josephthomas88/" style="width:100%">Follow on LinkedIn</a></div></aside>
+    <aside class="side"><div class="t"><div class="who" style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><picture><source srcset="assets/logo-128.png" media="(prefers-reduced-motion: reduce)"><img src="assets/logo-anim-192.webp" alt="" width="52" height="52" style="border-radius:50%;display:block"></picture><div><b>Joseph Thomas</b><div class="lbl">java developer · kochi</div></div></div><p>I post here about events I attend, things I ship and what I'm learning. Follow along on LinkedIn too.</p><a class="btn k" href="https://www.linkedin.com/in/josephthomas88/" style="width:100%">Follow on LinkedIn</a></div></aside>
   </div>
 </div></section>
 <div class="lbx" id="lbx" hidden role="dialog" aria-label="Photo viewer"><img id="lbxImg" alt=""><button class="x" type="button" id="lbxX" aria-label="Close">✕</button><button class="pv" type="button" id="lbxP" aria-label="Previous photo">‹</button><button class="nx" type="button" id="lbxN" aria-label="Next photo">›</button><span class="cnt" id="lbxC"></span></div>
