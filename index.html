@@ -11,6 +11,8 @@
 <meta name="description" content="Joseph Thomas, Java and Spring Boot developer in Kochi, India. Backend APIs, enterprise integration and freelance work.">
 <meta property="og:title" content="Bugs are attacking production. Can you defend it?">
 <meta property="og:description" content="Play Prod Defender, top the leaderboard, then hire the developer who built it.">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/logo-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -39,13 +41,13 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 
 <style>
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--tile) 78%,transparent);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--rule);max-width:calc(100vw - 20px);box-shadow:0 10px 30px -12px rgba(0,0,0,.18)}
-.nav .me{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 12.5px var(--m);text-decoration:none;flex:none}
+.nav .me{display:block;width:38px;height:38px;border-radius:50%;flex:none;overflow:hidden}.nav .me img{width:100%;height:100%;display:block}
 .nav .links{display:flex;overflow-x:auto;scrollbar-width:none}
 .nav .links a{flex:none;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--soft);text-decoration:none}
 .nav .links a:hover{color:var(--ink);background:var(--bg)}
 .nav .btn{min-height:36px;padding:0 16px;font-size:14px;flex:none}
 </style>
-<nav class="nav" aria-label="Main"><a class="me" href="#top" aria-label="Top">JT</a><div class="links"><a href="#play">Play</a><a href="#work">Work</a><a href="#services">Services</a><a href="#journey">Journey</a><a href="#skills">Skills</a></div><a class="btn l" href="#contact">Hire me</a></nav>
+<nav class="nav" aria-label="Main"><a class="me" href="#top" aria-label="Joseph Thomas, back to top"><img src="assets/logo-128.png" alt="" width="38" height="38"></a><div class="links"><a href="#play">Play</a><a href="#work">Work</a><a href="#posts" id="navPosts" hidden>Posts</a><a href="#services">Services</a><a href="#journey">Journey</a><a href="#skills">Skills</a></div><a class="btn l" href="#contact">Hire me</a></nav>
 
 <style>
 .hero{padding:104px 0 0}
@@ -76,7 +78,8 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 .t h3{margin-bottom:8px}
 .s8{grid-column:span 8}.s4{grid-column:span 4}.s7{grid-column:span 7}.s5{grid-column:span 5}.s6{grid-column:span 6}.s3{grid-column:span 3}.s12{grid-column:span 12}
 .stack{display:grid;gap:12px;grid-template-rows:auto 1fr 1fr}
-.intro p{font-size:17px;color:var(--soft);margin:12px 0 18px}
+.intro p{font-size:17px;color:var(--soft);margin:14px 0 18px}
+.intro .who{display:flex;align-items:center;gap:14px}.intro .who img{width:84px;height:84px;border-radius:50%;flex:none;box-shadow:0 0 0 1px var(--rule)}.intro .who b{display:block;font-size:19px;letter-spacing:-.02em}
 .intro .row{display:flex;flex-wrap:wrap;gap:8px}
 .stat b{display:block;font-size:clamp(44px,5vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1}
 .stat span{color:var(--soft);font-size:14.5px}
@@ -140,7 +143,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 <style>
 .chat{display:flex;flex-direction:column;height:100%;min-height:470px}
 .chat-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 13px var(--m);flex:none;position:relative}
+.av{display:block;width:42px;height:42px;border-radius:50%;flex:none;position:relative;background:url(assets/logo-128.png) center/cover}
 .av::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--lime);border:2px solid var(--tile)}
 .chat-h b{display:block;font-size:16px;font-weight:600}.chat-h span{font-size:13px;color:var(--soft)}
 #msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px;max-height:300px}
@@ -189,7 +192,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 
   <div class="s4 stack">
     <div class="t intro">
-      <div class="lbl">about</div>
+      <div class="who"><img src="assets/portrait.png" alt="Joseph Thomas, drawn as a lime halftone portrait" width="84" height="84"><div><b>Joseph Thomas</b><span class="lbl">java developer · kochi</span></div></div>
       <p>3+ years building Java and Spring Boot microservices and REST APIs: IBM ACE flows rebuilt as services, Kafka and MQ messaging, a DB2 to PostgreSQL migration, and a live product of my own. Open to full-time, contract and freelance work.</p>
       <div class="row"><a class="btn k" href="#contact">Start a project</a><button class="btn" type="button" id="cvTop">Resume PDF</button></div>
     </div>
@@ -214,7 +217,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 
   <div class="t s5" id="ask">
     <div class="chat">
-      <div class="chat-h"><span class="av" aria-hidden="true">JT</span><div><b>Ask about Joseph</b><span id="aiMode">Answers from his real background</span></div></div>
+      <div class="chat-h"><span class="av" aria-hidden="true"></span><div><b>Ask about Joseph</b><span id="aiMode">Answers from his real background</span></div></div>
       <div id="msgs" aria-live="polite"></div>
       <div class="sugg" id="sugg"></div>
       <form id="chatF"><label for="cq" style="position:absolute;left:-9999px">Your question</label><input id="cq" autocomplete="off" placeholder="Has he built microservices?"><button class="btn k" type="submit">Ask</button></form>
@@ -276,6 +279,46 @@ dialog::backdrop{background:rgba(9,9,11,.55);backdrop-filter:blur(4px)}
 .svc code{font:500 13px var(--m);color:var(--limeT)}
 @media(max-width:700px){.svc .body{grid-template-columns:1fr}}
 </style>
+<style>
+#posts .feed{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:720px}
+#posts .side{position:sticky;top:96px}
+#posts .lay{display:grid;grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:24px;align-items:start}
+.post{background:var(--tile);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.post-h{display:flex;align-items:center;gap:12px;padding:18px 20px 10px}
+.post-h img{width:48px;height:48px;border-radius:50%;flex:none}
+.post-h b{display:block;font-weight:600;font-size:15.5px}.post-h span{font-size:13px;color:var(--soft)}
+.post-t{padding:4px 20px 14px;font-size:15.5px;line-height:1.6;white-space:pre-line}
+.post-t.clamp{max-height:calc(15.5px*1.6*4 + 4px);overflow:hidden}
+.more{border:0;background:none;color:var(--soft);font:500 14px Geist,sans-serif;padding:0 20px 12px;cursor:pointer}
+.post-tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 14px}.post-tags span{font:500 13px Geist,sans-serif;color:var(--limeT)}
+.pg{display:grid;gap:2px;background:var(--rule)}
+.pg.n1{grid-template-columns:1fr}.pg.n2{grid-template-columns:1fr 1fr}.pg.n3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.pg.n3 button:first-child{grid-row:span 2}.pg.n4{grid-template-columns:1fr 1fr}
+.pg button{position:relative;border:0;padding:0;cursor:zoom-in;background:var(--bg);display:block;aspect-ratio:4/3;overflow:hidden}
+.pg.n1 button{aspect-ratio:auto;max-height:560px}.pg.n3 button:first-child{aspect-ratio:auto}
+.pg img{width:100%;height:100%;object-fit:cover;display:block}
+.pg .plus{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;font:700 30px Geist,sans-serif}
+.post-a{display:flex;gap:4px;padding:6px 10px;border-top:1px solid var(--rule)}
+.post-a button,.post-a a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:12px;background:none;color:var(--soft);font:500 14px Geist,sans-serif;cursor:pointer;text-decoration:none}
+.post-a button:hover,.post-a a:hover{background:var(--bg);color:var(--ink)}
+.post-a .liked{color:var(--limeT)}
+.side .t p{color:var(--soft);font-size:15px}
+.lbx{position:fixed;inset:0;z-index:60;background:rgba(9,9,11,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.lbx[hidden]{display:none}
+.lbx img{max-width:100%;max-height:86vh;border-radius:12px}
+.lbx button{position:absolute;min-width:46px;min-height:46px;border-radius:50%;border:1px solid #3f3f46;background:#18181b;color:#fff;font:500 20px Geist,sans-serif;cursor:pointer}
+.lbx .x{top:16px;right:16px}.lbx .pv{left:16px}.lbx .nx{right:16px}
+.lbx .cnt{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font:500 13px var(--m);color:#a1a1aa}
+@media(max-width:980px){#posts .lay{grid-template-columns:1fr}#posts .side{position:static}}
+</style>
+<section class="sec" id="posts" hidden><div class="wrap">
+  <div class="sec-h"><h2>Posts</h2><p>Events, bootcamps, things I've built and what I learned along the way.</p></div>
+  <div class="lay">
+    <div class="feed" id="feed"></div>
+    <aside class="side"><div class="t"><div class="who" style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><img src="assets/logo-128.png" alt="" width="52" height="52" style="border-radius:50%"><div><b>Joseph Thomas</b><div class="lbl">java developer · kochi</div></div></div><p>I post here about events I attend, things I ship and what I'm learning. Follow along on LinkedIn too.</p><a class="btn k" href="https://www.linkedin.com/in/josephthomas88/" style="width:100%">Follow on LinkedIn</a></div></aside>
+  </div>
+</div></section>
+<div class="lbx" id="lbx" hidden role="dialog" aria-label="Photo viewer"><img id="lbxImg" alt=""><button class="x" type="button" id="lbxX" aria-label="Close">✕</button><button class="pv" type="button" id="lbxP" aria-label="Previous photo">‹</button><button class="nx" type="button" id="lbxN" aria-label="Next photo">›</button><span class="cnt" id="lbxC"></span></div>
+
 <section class="sec" id="services"><div class="wrap">
   <div class="sec-h"><h2>What I do</h2><p>For your team as a full-time engineer, on contract, or for one freelance project. Open a row for details.</p></div>
   <div class="svc" id="svList"></div>
@@ -526,6 +569,39 @@ $('ctList').innerHTML=CERTS.map(c=>{const [m,col]=ISS[c[0]];return `<li class="c
 $('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;$('flt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.cc').forEach(c=>c.hidden=f!=='All'&&c.dataset.i!==f)});
 const mqHalf=`<span>${MQ.join('</span><span>')}</span>`;$('mq').innerHTML=mqHalf+mqHalf;
 if(EMAIL){$('mailTxt').innerHTML=`<a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>`;$('mailTxt').className=''}
+
+/* ---------- Posts feed (posts/posts.json) ---------- */
+let LBX={imgs:[],i:0};
+function showLbx(){const v=LBX.imgs[LBX.i];$('lbxImg').src=v;$('lbxImg').alt='Photo '+(LBX.i+1);$('lbxC').textContent=(LBX.i+1)+' / '+LBX.imgs.length;$('lbxP').hidden=$('lbxN').hidden=LBX.imgs.length<2;$('lbx').hidden=false}
+$('lbxX').addEventListener('click',()=>$('lbx').hidden=true);
+$('lbx').addEventListener('click',e=>{if(e.target.id==='lbx')$('lbx').hidden=true});
+$('lbxP').addEventListener('click',()=>{LBX.i=(LBX.i-1+LBX.imgs.length)%LBX.imgs.length;showLbx()});
+$('lbxN').addEventListener('click',()=>{LBX.i=(LBX.i+1)%LBX.imgs.length;showLbx()});
+addEventListener('keydown',e=>{if($('lbx').hidden)return;if(e.key==='Escape')$('lbx').hidden=true;if(e.key==='ArrowLeft')$('lbxP').click();if(e.key==='ArrowRight')$('lbxN').click()});
+let liked={};try{liked=JSON.parse(localStorage.getItem('postLikes')||'{}')}catch(e){}
+const fmtDate=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d}};
+const safeUrl=u=>/^(https:\/\/|posts\/|assets\/)/.test(u)?u:'';
+fetch('posts/posts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
+  list=(Array.isArray(list)?list:[]).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  if(!list.length)return;
+  $('posts').hidden=false;$('navPosts').hidden=false;
+  const base=(SITE||location.href.split('#')[0]);
+  $('feed').innerHTML=list.map(p=>{
+    const imgs=(p.images||[]).map(safeUrl).filter(Boolean),n=Math.min(imgs.length,4),id=esc(p.id||'');
+    const grid=n?`<div class="pg n${n}">${imgs.slice(0,4).map((src,i)=>`<button type="button" data-p="${id}" data-i="${i}" aria-label="Open photo ${i+1}"><img src="${esc(src)}" alt="" loading="lazy">${i===3&&imgs.length>4?`<span class="plus">+${imgs.length-4}</span>`:''}</button>`).join('')}</div>`:'';
+    const long=String(p.text||'').length>260||String(p.text||'').split('\n').length>4;
+    const link=safeUrl(p.link||'');
+    return `<article class="post" id="${id}"><div class="post-h"><img src="assets/logo-128.png" alt=""><div><b>Joseph Thomas</b><span>Java Developer · ${esc(fmtDate(p.date))}</span></div></div><div class="post-t${long?' clamp':''}">${esc(p.text||'')}</div>${long?'<button class="more" type="button">…see more</button>':''}${(p.tags||[]).length?`<div class="post-tags">${p.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}${grid}<div class="post-a"><button type="button" class="like${liked[p.id]?' liked':''}" data-id="${id}" aria-pressed="${!!liked[p.id]}">${liked[p.id]?'♥':'♡'} Like</button><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(link||base)}">Share on LinkedIn</a><button type="button" class="cp" data-id="${id}">Copy link</button></div></article>`;
+  }).join('');
+  const byId=Object.fromEntries(list.map(p=>[p.id,(p.images||[]).map(safeUrl).filter(Boolean)]));
+  $('feed').addEventListener('click',async e=>{
+    const ib=e.target.closest('.pg button');if(ib){LBX={imgs:byId[ib.dataset.p],i:+ib.dataset.i};showLbx();return}
+    const m=e.target.closest('.more');if(m){m.previousElementSibling.classList.remove('clamp');m.remove();return}
+    const lk=e.target.closest('.like');if(lk){const id=lk.dataset.id;liked[id]=!liked[id];lk.classList.toggle('liked',liked[id]);lk.setAttribute('aria-pressed',liked[id]);lk.textContent=(liked[id]?'♥':'♡')+' Like';try{localStorage.setItem('postLikes',JSON.stringify(liked))}catch(err){}return}
+    const cp=e.target.closest('.cp');if(cp){try{await navigator.clipboard.writeText(base+'#'+cp.dataset.id);cp.textContent='Copied'}catch(err){cp.textContent='#'+cp.dataset.id}setTimeout(()=>cp.textContent='Copy link',1800)}
+  });
+  if(location.hash.startsWith('#post-'))document.querySelector(location.hash)?.scrollIntoView();
+}).catch(()=>{});
 
 /* ---------- case study dialog ---------- */
 const dlg=$('dlg');

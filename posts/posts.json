@@ -1,0 +1,10 @@
+[
+  {
+    "id": "post-portfolio-launch",
+    "date": "2026-12-19",
+    "text": "Launched my new portfolio! 🚀\n\nI built it by hand: a bento layout, a playable arcade game called Prod Defender (defend production from waves of bugs, with Spring annotations as power-ups), a terminal that serves my profile as a REST API, and case studies of my Spring Boot work.\n\nGive the game a try and tell me your score.",
+    "images": ["posts/portfolio-launch.jpg"],
+    "tags": ["Portfolio", "Java", "SpringBoot"],
+    "link": "https://josephthomass.github.io"
+  }
+]
