@@ -377,7 +377,10 @@ dialog::backdrop{background:rgba(9,9,11,.55);backdrop-filter:blur(4px)}
 .fld label{font-size:13.5px;color:#a1a1aa}
 .fld input,.fld textarea,.fld select{min-height:48px;border:1px solid #26262b;border-radius:14px;padding:10px 14px;font:16px Geist,sans-serif;background:#0c0c0e;color:#f4f4f5}
 .fld textarea{min-height:110px;resize:vertical}
-.form .btn.l{width:100%;margin-top:6px;min-height:50px}
+.form .btn.l{width:100%;margin-top:6px;min-height:50px}.form .btn.l[disabled]{opacity:.6;cursor:wait}
+.or{display:flex;align-items:center;gap:12px;margin:12px 0;color:#52525b;font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:#26262b}
+.btn.wa{width:100%;min-height:50px;background:#141417;color:#f4f4f5;border-color:#2a2a30}.btn.wa::before{content:"";width:10px;height:10px;border-radius:50%;background:#25d366}
+.done{margin-top:14px;border:1px solid var(--lime);background:rgba(163,230,53,.08);border-radius:16px;padding:14px 16px;font-size:15px}.done[hidden]{display:none}
 .sent{margin-top:14px;border:1px solid #26262b;border-radius:16px;padding:14px 16px;font-size:14.5px}
 .sent[hidden]{display:none}
 .sent pre{white-space:pre-wrap;font:12.5px var(--m);background:#0c0c0e;border-radius:10px;padding:10px;margin:10px 0;max-height:150px;overflow:auto;color:#d4d4d8}
@@ -399,6 +402,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;f
       <ul class="ways">
         <li><b>Email</b><span class="blank" id="mailTxt">Add your email address</span></li>
         <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/josephthomas88/">linkedin.com/in/josephthomas88</a></li>
+        <li><b>WhatsApp</b><a href="https://wa.me/917034076787?text=Hi%20Joseph%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk." id="waLink">+91 70340 76787</a></li>
         <li><b>GitHub</b><a href="https://github.com/JosephThomass">github.com/JosephThomass</a></li>
         <li><b>Based in</b><span>Kochi, India · remote worldwide</span></li>
       </ul>
@@ -413,19 +417,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;f
       </div>
       <div class="f2">
         <div class="fld"><label for="fn">Your name</label><input id="fn" autocomplete="name" required></div>
-        <div class="fld"><label for="fe">Your email</label><input id="fe" type="email" autocomplete="email" required></div>
+        <div class="fld"><label for="fe">Your email (so I can reply)</label><input id="fe" type="email" autocomplete="email" required></div>
       </div>
       <div class="f2">
-        <div class="fld"><label for="fc">Company</label><input id="fc" autocomplete="organization"></div>
+        <div class="fld"><label for="fp">Phone <span style="color:#71717a">(optional)</span></label><input id="fp" type="tel" autocomplete="tel" placeholder="+91 …"></div>
+        <div class="fld"><label for="fc">Company <span style="color:#71717a">(optional)</span></label><input id="fc" autocomplete="organization"></div>
+      </div>
+      <div class="f2" style="grid-template-columns:1fr">
         <div class="fld"><label for="ft">Timeline</label><select id="ft"><option>As soon as possible</option><option>Within a month</option><option>1 to 3 months</option><option>Just exploring</option></select></div>
       </div>
       <div class="fld"><label for="fm">What do you need?</label><textarea id="fm" required placeholder="The role or project, the stack, anything useful"></textarea></div>
       <div class="note" id="fErr" style="color:#f87171" aria-live="polite"></div>
-      <button class="btn l" type="submit">Prepare my message</button>
+      <input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn l" type="submit" id="sendBtn">Send message</button>
+      <div class="or"><span>or</span></div>
+      <a class="btn wa" id="waForm" href="https://wa.me/917034076787">Message me on WhatsApp</a>
+      <div class="done" id="done" hidden><b>Message sent.</b> Thanks! I'll reply to your email within a day.</div>
       <div class="sent" id="sent" hidden>
-        <b>Your message is ready.</b> Send it by email, or copy it.
+        <b>Couldn't send automatically.</b> Send it by email or WhatsApp instead, or copy it.
         <pre id="sentTxt"></pre>
-        <div class="row"><a class="btn" id="mailBtn" href="#">Open in email</a><button class="btn" type="button" id="copyMsg">Copy message</button></div>
+        <div class="row"><a class="btn" id="mailBtn" href="#">Open in email</a><a class="btn" id="waBtn2" href="#">Send on WhatsApp</a><button class="btn" type="button" id="copyMsg">Copy message</button></div>
         <div class="note" id="sentNote"></div>
       </div>
     </form>
@@ -574,7 +585,7 @@ EDUCATION: B.Tech in Computer Science and Engineering, St. Joseph's College of E
 SKILLS: Languages: Java (8+, 21), SQL, Python, ESQL, Shell, TypeScript (basic). Java and Spring: Core Java (OOP, Collections, Streams, Lambdas), Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Security, Spring Boot Actuator. APIs: REST API design, microservices, OpenAPI/Swagger, JWT authentication, API Gateway. Messaging and integration: IBM MQ, Apache Kafka, IBM ACE/IIB, XML, JSON. Databases: PostgreSQL, IBM DB2, MySQL, SQLite, Flyway, query optimization, schema design. DevOps and cloud: Docker, Git, GitHub Actions, Azure Pipelines, CI/CD, Maven, AWS (S3, Lambda, RDS, CloudWatch). Tools: Eclipse, VS Code, Postman, DBeaver, IBM ACE Toolkit, IBM MQ Explorer. Methods: Agile/Scrum, API testing with Postman and Swagger UI, production support, root-cause analysis.
 LEARNING NOW (not used in production yet): Kubernetes, OpenShift, Jenkins, Spring Cloud with Resilience4j, ELK, Grafana.
 CERTIFICATIONS (18): Anthropic 2026, 8 courses incl. Claude Code in Action, Model Context Protocol, Agent Skills, AI Fluency; Google 2025 Prompt Design in Vertex AI skill badge; IBM Skills Network 2023 Developing Applications with SQL, Databases, and Django; Meta 2023 Version Control; Google Cloud 2021 courses incl. Architecting with Google Compute Engine Specialization and Google Cloud Fundamentals: Core Infrastructure.
-AVAILABILITY: immediate joiner; open to full-time, contract and freelance work; India-based, remote worldwide, relocation. Contact: josephthomas88m@gmail.com, linkedin.com/in/josephthomas88. For salary or rates, point the visitor to the contact form.`;
+AVAILABILITY: immediate joiner; open to full-time, contract and freelance work; India-based, remote worldwide, relocation. Contact: josephthomas88m@gmail.com, WhatsApp +91 70340 76787, linkedin.com/in/josephthomas88. For salary or rates, point the visitor to the contact form.`;
 const FAQ=[
  [/kafka|\bmq\b|messag|queue|async|event/,"Yes. At Zerone, Joseph built asynchronous messaging workflows with IBM MQ and Apache Kafka for high-volume transactions, and he analysed MQ queues while migrating IBM ACE flows."],
  [/postgres|db2|database|sql|migrat|query|mysql|flyway/,"Joseph led an IBM DB2 to PostgreSQL migration at Zerone (schema conversion, SQL rewrites, data validation) and tunes complex queries in PostgreSQL and DB2. On GoRoamWith he designs PostgreSQL schemas with Flyway."],
@@ -592,7 +603,7 @@ const FAQ=[
  [/locat|where|relocat|remote|visa|india|kochi|kerala/,"Joseph is based in Kochi, Kerala, India, and open to remote work worldwide and relocation."],
  [/educat|degree|college|study|b\.?tech|ktu/,"He has a B.Tech in Computer Science and Engineering from St. Joseph's College of Engineering and Technology, Palai (KTU), 2018 to 2022."],
  [/cert/,"He has 18 certifications from Anthropic, Google, Google Cloud, IBM and Meta."],
- [/contact|email|reach|linkedin|phone/,"You can reach Joseph at josephthomas88m@gmail.com or on LinkedIn at linkedin.com/in/josephthomas88, or use the contact form below."]
+ [/contact|email|reach|linkedin|phone|whatsapp|call|number/,"You can reach Joseph at josephthomas88m@gmail.com, on WhatsApp at +91 70340 76787, on LinkedIn at linkedin.com/in/josephthomas88, or through the contact form below."]
 ];
 const SUG=["Built microservices?","Kafka or MQ?","Database migrations?","Tell me about GoRoamWith","Available now?"];
 $('sugg').innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
@@ -803,20 +814,38 @@ async function resume(){
 $('cvBtn').addEventListener('click',resume);$('cvTop').addEventListener('click',()=>{resume();$('cvNote').scrollIntoView({block:'center'})});
 
 /* ---------- Hire form ---------- */
-$('hireF').addEventListener('submit',e=>{
-  e.preventDefault();
+const WA='917034076787';
+const formText=()=>{
   const v=i=>$(i).value.trim(),kind=document.querySelector('input[name=kind]:checked').value;
-  if(!v('fn')||!/^\S+@\S+\.\S+$/.test(v('fe'))||!v('fm')){$('fErr').textContent='Add your name, a valid email and what you need.';return}
-  $('fErr').textContent='';
-  const subj=`${kind} enquiry from ${v('fn')}${v('fc')?' ('+v('fc')+')':''}`;
-  const body=`Hi Joseph,\n\n${v('fm')}\n\nType: ${kind}\nTimeline: ${$('ft').value}\nCompany: ${v('fc')||'-'}\n\n${v('fn')}\n${v('fe')}`;
+  return {kind,name:v('fn'),email:v('fe'),phone:v('fp'),company:v('fc'),timeline:$('ft').value,msg:v('fm')};
+};
+const waUrl=f=>`https://wa.me/${WA}?text=`+encodeURIComponent(`Hi Joseph, I'm ${f.name||'interested in working with you'}${f.company?' from '+f.company:''}. ${f.kind} enquiry.${f.msg?'\n\n'+f.msg:''}${f.timeline?'\n\nTimeline: '+f.timeline:''}`);
+$('waForm').addEventListener('click',e=>{e.currentTarget.href=waUrl(formText())});
+$('hireF').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=formText();
+  if($('hp').value)return;
+  if(!f.name||!/^\S+@\S+\.\S+$/.test(f.email)||!f.msg){$('fErr').textContent='Add your name, a valid email and what you need.';return}
+  if(f.phone&&!/^[+\d][\d\s()-]{6,}$/.test(f.phone)){$('fErr').textContent='That phone number doesn\'t look right. Leave it blank if you prefer.';return}
+  $('fErr').textContent='';$('sent').hidden=true;$('done').hidden=true;
+  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Sending…';
+  const subj=`${f.kind} enquiry from ${f.name}${f.company?' ('+f.company+')':''}`;
+  const body=`Hi Joseph,\n\n${f.msg}\n\nType: ${f.kind}\nTimeline: ${f.timeline}\nCompany: ${f.company||'-'}\nPhone: ${f.phone||'-'}\n\n${f.name}\n${f.email}`;
+  let ok=false;
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Portfolio: '+subj,_template:'table',_replyto:f.email,Name:f.name,Email:f.email,Phone:f.phone||'-',Company:f.company||'-',Type:f.kind,Timeline:f.timeline,Message:f.msg})});
+    const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)==='true';
+  }catch(err){ok=false}
+  btn.disabled=false;btn.textContent='Send message';
+  if(ok){$('done').hidden=false;$('hireF').reset();return}
   $('sentTxt').textContent=body;$('sent').hidden=false;
   $('mailBtn').href=`mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-  $('sentNote').textContent=EMAIL?`Goes to ${EMAIL}. If your email app doesn't open, copy the message.`:'';
+  $('waBtn2').href=waUrl(f);
+  $('sentNote').textContent=`Email: ${EMAIL} · WhatsApp: +91 70340 76787`;
   $('copyMsg').onclick=async()=>{try{await navigator.clipboard.writeText(subj+'\n\n'+body);$('sentNote').textContent='Copied.'}catch(err){$('sentNote').textContent='Select the text above to copy it.'}};
 });
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#hireF input,#hireF textarea,#hireF select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#hireF input:not(#hp),#hireF textarea,#hireF select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
