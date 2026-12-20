@@ -42,12 +42,14 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 <style>
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--tile) 78%,transparent);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--rule);max-width:calc(100vw - 20px);box-shadow:0 10px 30px -12px rgba(0,0,0,.18)}
 .nav .me{display:block;width:38px;height:38px;border-radius:50%;flex:none;overflow:hidden}.nav .me img{width:100%;height:100%;display:block}
-.nav .links{display:flex;overflow-x:auto;scrollbar-width:none}
-.nav .links a{flex:none;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--soft);text-decoration:none}
-.nav .links a:hover{color:var(--ink);background:var(--bg)}
+.nav .links{position:relative;display:flex;overflow-x:auto;scrollbar-width:none}
+.nav .links a{position:relative;z-index:1;flex:none;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--soft);text-decoration:none;transition:color .25s}
+.nav .links a:hover,.nav .links a:focus-visible,.nav .links a.on{color:var(--ink)}
+.nav .pill{position:absolute;z-index:0;top:0;left:0;height:100%;width:0;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--rule);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),opacity .25s}
+.nav .pill.show{opacity:1}
 .nav .btn{min-height:36px;padding:0 16px;font-size:14px;flex:none}
 </style>
-<nav class="nav" aria-label="Main"><a class="me" href="#top" aria-label="Joseph Thomas, back to top"><picture><source srcset="assets/logo-128.png?v=12191229" media="(prefers-reduced-motion: reduce)"><img src="assets/logo-anim-192.webp?v=12191229" alt="" width="38" height="38"></picture></a><div class="links"><a href="#play">Play</a><a href="#work">Work</a><a href="#posts" id="navPosts" hidden>Posts</a><a href="#services">Services</a><a href="#journey">Journey</a><a href="#skills">Skills</a></div><a class="btn l" href="#contact">Hire me</a></nav>
+<nav class="nav" aria-label="Main"><a class="me" href="#top" aria-label="Joseph Thomas, back to top"><picture><source srcset="assets/logo-128.png?v=12191229" media="(prefers-reduced-motion: reduce)"><img src="assets/logo-anim-192.webp?v=12191229" alt="" width="38" height="38"></picture></a><div class="links" id="navLinks"><span class="pill" id="pill" aria-hidden="true"></span><a href="#play">Play</a><a href="#work">Work</a><a href="#posts" id="navPosts" hidden>Posts</a><a href="#services">Services</a><a href="#journey">Journey</a><a href="#skills">Skills</a></div><a class="btn l" href="#contact">Hire me</a></nav>
 
 <style>
 .hero{padding:104px 0 0}
@@ -497,6 +499,30 @@ const SITE='https://josephthomass.github.io';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* nav: sliding pill follows hover, rests on the section in view */
+{
+  const box=$('navLinks'),pill=$('pill'),links=[...box.querySelectorAll('a')];
+  let active=null,hover=null,first=true;
+  const place=el=>{
+    if(!el||el.hidden){pill.classList.remove('show');return}
+    if(first){pill.style.transition='none';requestAnimationFrame(()=>pill.style.transition='');first=false}
+    pill.style.width=el.offsetWidth+'px';pill.style.transform=`translateX(${el.offsetLeft}px)`;pill.classList.add('show');
+  };
+  const sync=()=>{links.forEach(a=>a.classList.toggle('on',a===active));place(hover||active)};
+  links.forEach(a=>{a.addEventListener('pointerenter',()=>{hover=a;sync()});a.addEventListener('focus',()=>{hover=a;sync()});a.addEventListener('blur',()=>{hover=null;sync()})});
+  box.addEventListener('pointerleave',()=>{hover=null;sync()});
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const vis=new Map();
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>vis.set(e.target,e.isIntersecting?e.intersectionRatio:0));
+    let best=null,br=0;vis.forEach((r,el)=>{if(r>br){br=r;best=el}});
+    const a=best?links.find(l=>l.getAttribute('href')==='#'+best.id):null;
+    if(a!==active){active=a;sync()}
+  },{rootMargin:'-35% 0px -55% 0px',threshold:[0,.01,.25,.5,.75,1]});
+  secs.forEach(el=>io.observe(el));
+  new ResizeObserver(sync).observe(box);
+}
 
 /* clock */
 const tick=()=>{try{$('clk').textContent=new Intl.DateTimeFormat('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(new Date())}catch(e){}};tick();setInterval(tick,20000);
